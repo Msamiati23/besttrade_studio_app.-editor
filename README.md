@@ -2,6 +2,12 @@
 
 This branch now includes an early, local-workspace application plus the existing NEXTTRADE visual-block adapter. It is not yet a hosted production service.
 
+## Live site
+
+The application is published on GitHub Pages: https://msamiati23.github.io/besttrade_studio_app.-editor/
+
+Pushes to `studio/nexttrade-visual-blocks` rebuild the app and publish the `dist` output to the separate `gh-pages` branch through `.github/workflows/deploy-gh-pages.yml`. `main` is not written to. Projects you create on the live site are stored only in that browser's IndexedDB.
+
 ## Run locally
 
 Requirements: Node.js 20 or newer and npm.
