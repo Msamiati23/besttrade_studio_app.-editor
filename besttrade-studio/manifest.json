@@ -1,0 +1,592 @@
+{
+  "$schema": "https://besttrade.studio/schemas/project-area-manifest.v1.json",
+  "manifestVersion": 1,
+  "adapter": {
+    "id": "besttrade-studio.nexttrade-deriv-bot",
+    "name": "NEXTTRADE Deriv Bot Visual Blocks Adapter",
+    "version": "1.0.0",
+    "projectName": "NEXTTRADE",
+    "framework": "react",
+    "language": "typescript",
+    "buildTool": "rsbuild",
+    "projectRoot": ".",
+    "commands": {
+      "install": "npm ci",
+      "dev": "npm run dev",
+      "build": "npm run build",
+      "typeCheck": "npm run type-check",
+      "test": "npm test"
+    }
+  },
+  "editor": {
+    "supportedModes": [
+      "visual",
+      "code",
+      "ai"
+    ],
+    "defaultMode": "visual",
+    "previewProtocol": "besttrade-studio-preview-v1",
+    "selectionAttribute": "data-studio-area",
+    "scopePolicy": "selected-area-and-declared-dependencies",
+    "requireDiffReview": true,
+    "requireApprovalBeforePush": true,
+    "allowProductionBranchWrites": false
+  },
+  "protectedPaths": [
+    "src/external/deriv-core/**",
+    "src/external/bot-skeleton/**",
+    "src/services/**",
+    "src/hooks/api/**",
+    "src/stores/**",
+    "src/utils/auth-utils.ts",
+    "src/utils/session-token-utils.ts",
+    "src/utils/session-storage.ts"
+  ],
+  "areas": [
+    {
+      "id": "theme",
+      "label": "Theme & Appearance",
+      "category": "appearance",
+      "status": "ready",
+      "description": "Brand colours, typography, themes and generated brand CSS.",
+      "selection": {
+        "kind": "virtual",
+        "selector": ":root"
+      },
+      "sourceFiles": [
+        "brand.config.json",
+        "scripts/generate-brand-css.js",
+        "src/components/shared/styles/_themes.scss",
+        "src/utils/apply-branding.ts",
+        "src/utils/document-branding.ts"
+      ],
+      "visualProperties": [
+        {
+          "key": "colors.primary",
+          "label": "Primary color",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "colors.secondary",
+          "label": "Secondary color",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "colors.tertiary",
+          "label": "Accent color",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "typography.font_family.primary",
+          "label": "Primary font",
+          "type": "font",
+          "mode": "visual"
+        },
+        {
+          "key": "theme_config.enable_dynamic_themes",
+          "label": "Dynamic themes",
+          "type": "boolean",
+          "mode": "visual"
+        }
+      ],
+      "functionalCapabilities": [
+        "edit-brand-config",
+        "regenerate-brand-css"
+      ],
+      "notes": [
+        "Theme changes are global; preview the full application."
+      ]
+    },
+    {
+      "id": "header",
+      "label": "Header & Navigation",
+      "category": "layout",
+      "status": "ready",
+      "description": "Header, account actions, logo, menu items and mobile menu.",
+      "selection": {
+        "kind": "dom",
+        "selector": "[data-studio-area=\"header\"], .app-header"
+      },
+      "sourceFiles": [
+        "src/components/layout/header/header.tsx",
+        "src/components/layout/header/header.scss",
+        "src/components/layout/header/header-config.tsx",
+        "src/components/layout/header/menu-items/**",
+        "src/components/layout/header/mobile-menu/**",
+        "src/components/layout/app-logo/**"
+      ],
+      "visualProperties": [
+        {
+          "key": "height",
+          "label": "Header height",
+          "type": "number",
+          "mode": "visual",
+          "unit": "px"
+        },
+        {
+          "key": "background",
+          "label": "Background",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "borderColor",
+          "label": "Border color",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "logo",
+          "label": "Logo asset",
+          "type": "image",
+          "mode": "visual"
+        },
+        {
+          "key": "sticky",
+          "label": "Sticky header",
+          "type": "boolean",
+          "mode": "visual"
+        }
+      ],
+      "functionalCapabilities": [
+        "edit-menu-items",
+        "edit-header-actions",
+        "edit-mobile-menu"
+      ],
+      "notes": [
+        "Preserve OAuth, account switching, authorization state and logout handlers."
+      ]
+    },
+    {
+      "id": "lists-borders",
+      "label": "Lists, Tables & Borders",
+      "category": "appearance",
+      "status": "ready",
+      "description": "Reusable data lists, rows, cells, table surfaces and border styling.",
+      "selection": {
+        "kind": "dom",
+        "selector": "[data-studio-area=\"lists-borders\"], .data-list"
+      },
+      "sourceFiles": [
+        "src/components/shared_ui/data-list/**",
+        "src/components/data-list/**",
+        "src/pages/dashboard/bot-list/**"
+      ],
+      "visualProperties": [
+        {
+          "key": "borderColor",
+          "label": "Border color",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "borderWidth",
+          "label": "Border width",
+          "type": "number",
+          "mode": "visual",
+          "unit": "px"
+        },
+        {
+          "key": "borderRadius",
+          "label": "Corner radius",
+          "type": "number",
+          "mode": "visual",
+          "unit": "px"
+        },
+        {
+          "key": "rowGap",
+          "label": "Row spacing",
+          "type": "number",
+          "mode": "visual",
+          "unit": "px"
+        },
+        {
+          "key": "headerBackground",
+          "label": "Header background",
+          "type": "color",
+          "mode": "visual"
+        }
+      ],
+      "functionalCapabilities": [
+        "edit-list-columns",
+        "edit-row-layout"
+      ],
+      "notes": [
+        "Two data-list implementations exist; inspect usage before changing shared behavior."
+      ]
+    },
+    {
+      "id": "loaders",
+      "label": "Loaders & Animations",
+      "category": "appearance",
+      "status": "ready",
+      "description": "Full-page loader, chunk loader, skeletons and lazy-load presentation.",
+      "selection": {
+        "kind": "dom",
+        "selector": "[data-studio-area=\"loaders\"], .mustang-loader, .skeleton, .load-message"
+      },
+      "sourceFiles": [
+        "src/components/loader/**",
+        "src/components/shared/utils/loader/**",
+        "src/components/shared/utils/loader-handler/**"
+      ],
+      "visualProperties": [
+        {
+          "key": "background",
+          "label": "Loader background",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "accentColor",
+          "label": "Progress accent",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "message",
+          "label": "Loading message",
+          "type": "text",
+          "mode": "visual"
+        },
+        {
+          "key": "animationDuration",
+          "label": "Animation speed",
+          "type": "number",
+          "mode": "visual",
+          "unit": "ms"
+        }
+      ],
+      "functionalCapabilities": [
+        "add-loader-variant",
+        "edit-loader-animation"
+      ],
+      "notes": [
+        "Chunk loading behavior requires code review."
+      ]
+    },
+    {
+      "id": "bots",
+      "label": "Bot Builder & Trading Logic",
+      "category": "trading",
+      "status": "ready-with-guardrails",
+      "description": "Blockly bot workspace, quick strategies, toolbox and strategy XML.",
+      "selection": {
+        "kind": "dom",
+        "selector": "[data-studio-area=\"bots\"], .bot-builder"
+      },
+      "sourceFiles": [
+        "src/pages/bot-builder/**",
+        "src/external/bot-skeleton/**",
+        "src/xml/**",
+        "src/constants/bot-contents.ts",
+        "src/stores/blockly-store.ts"
+      ],
+      "visualProperties": [
+        {
+          "key": "workspaceBackground",
+          "label": "Workspace background",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "toolboxWidth",
+          "label": "Toolbox width",
+          "type": "number",
+          "mode": "visual",
+          "unit": "px"
+        },
+        {
+          "key": "showGrid",
+          "label": "Show workspace grid",
+          "type": "boolean",
+          "mode": "visual"
+        }
+      ],
+      "functionalCapabilities": [
+        "edit-blockly-toolbox",
+        "edit-quick-strategy-ui",
+        "edit-strategy-xml"
+      ],
+      "notes": [
+        "Trading execution, proposal, purchase, sell, authorization and WebSocket logic are protected. Blockly here is a trading-strategy editor, not the Studio website editor."
+      ]
+    },
+    {
+      "id": "bot-cards",
+      "label": "Bot Cards & Bot Library",
+      "category": "trading",
+      "status": "ready",
+      "description": "Free bot cards, dashboard shortcut tiles and bot-library presentation.",
+      "selection": {
+        "kind": "dom",
+        "selector": "[data-studio-area=\"bot-cards\"], .free-bot-card, .tab__dashboard__table"
+      },
+      "sourceFiles": [
+        "src/pages/main/free-bots.tsx",
+        "src/pages/dashboard/cards.tsx",
+        "src/pages/dashboard/bot-list/**"
+      ],
+      "visualProperties": [
+        {
+          "key": "cardBackground",
+          "label": "Card background",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "cardBorder",
+          "label": "Card border",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "borderRadius",
+          "label": "Corner radius",
+          "type": "number",
+          "mode": "visual",
+          "unit": "px"
+        },
+        {
+          "key": "gridColumns",
+          "label": "Grid columns",
+          "type": "number",
+          "mode": "visual"
+        },
+        {
+          "key": "title",
+          "label": "Card title",
+          "type": "text",
+          "mode": "visual"
+        },
+        {
+          "key": "description",
+          "label": "Card description",
+          "type": "textarea",
+          "mode": "visual"
+        },
+        {
+          "key": "image",
+          "label": "Card image",
+          "type": "image",
+          "mode": "visual"
+        }
+      ],
+      "functionalCapabilities": [
+        "add-bot-card",
+        "remove-bot-card",
+        "reorder-bot-cards",
+        "edit-bot-card-metadata"
+      ],
+      "notes": [
+        "Card metadata edits do not change strategy XML or trading behavior."
+      ]
+    },
+    {
+      "id": "currency-converter",
+      "label": "Currency Converter",
+      "category": "tools",
+      "status": "ready-with-limitations",
+      "description": "Display-currency selector and exchange-rate display.",
+      "selection": {
+        "kind": "dom",
+        "selector": "[data-studio-area=\"currency-converter\"], .currency-converter"
+      },
+      "sourceFiles": [
+        "src/components/currency-converter/**"
+      ],
+      "visualProperties": [
+        {
+          "key": "triggerBackground",
+          "label": "Trigger background",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "panelBackground",
+          "label": "Panel background",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "borderColor",
+          "label": "Border color",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "supportedCurrencies",
+          "label": "Supported currencies",
+          "type": "string-list",
+          "mode": "visual"
+        }
+      ],
+      "functionalCapabilities": [
+        "edit-currency-list",
+        "edit-rate-provider"
+      ],
+      "notes": [
+        "Current code selects display currency and converts account balance; it is not a general amount-to-amount calculator."
+      ]
+    },
+    {
+      "id": "analysis-tool",
+      "label": "Analysis Tool",
+      "category": "tools",
+      "status": "external-project-required",
+      "description": "External Base44 digit-distribution application embedded in an iframe.",
+      "selection": {
+        "kind": "dom",
+        "selector": "[data-studio-area=\"analysis-tool\"], .analysis-tool__embed"
+      },
+      "sourceFiles": [
+        "src/components/analysis-tool/**"
+      ],
+      "externalProject": {
+        "url": "https://digit-distribution.base44.app",
+        "editMode": "connect-as-separate-project",
+        "reason": "Cross-origin iframe: this project controls the embed shell, not the external application's internal source."
+      },
+      "visualProperties": [
+        {
+          "key": "height",
+          "label": "Embed height",
+          "type": "number",
+          "mode": "visual",
+          "unit": "px"
+        },
+        {
+          "key": "minHeight",
+          "label": "Minimum height",
+          "type": "number",
+          "mode": "visual",
+          "unit": "px"
+        },
+        {
+          "key": "border",
+          "label": "Embed border",
+          "type": "color",
+          "mode": "visual"
+        }
+      ],
+      "functionalCapabilities": [
+        "edit-embed-url",
+        "edit-embed-container"
+      ],
+      "notes": [
+        "Import analyzer source as a separate Studio project to edit its internal UI or logic."
+      ]
+    },
+    {
+      "id": "tabs-navigation",
+      "label": "Tabs & Navigation",
+      "category": "navigation",
+      "status": "ready",
+      "description": "Reusable tab bar, active tab styling and application tab configuration.",
+      "selection": {
+        "kind": "dom",
+        "selector": "[data-studio-area=\"tabs-navigation\"], .dc-tabs"
+      },
+      "sourceFiles": [
+        "src/components/shared_ui/tabs/**",
+        "src/components/strategies/**",
+        "src/constants/bot-contents.ts",
+        "src/pages/main/main.tsx"
+      ],
+      "visualProperties": [
+        {
+          "key": "activeBackground",
+          "label": "Active tab background",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "inactiveBackground",
+          "label": "Inactive tab background",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "activeTextColor",
+          "label": "Active text color",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "borderRadius",
+          "label": "Tab corner radius",
+          "type": "number",
+          "mode": "visual",
+          "unit": "px"
+        },
+        {
+          "key": "showActiveLine",
+          "label": "Show active indicator",
+          "type": "boolean",
+          "mode": "visual"
+        }
+      ],
+      "functionalCapabilities": [
+        "edit-tab-labels",
+        "edit-tab-order",
+        "edit-tab-visibility",
+        "edit-tab-destinations"
+      ],
+      "notes": [
+        "Preserve route identifiers and tab persistence."
+      ]
+    },
+    {
+      "id": "social-links",
+      "label": "Social Links & Pages",
+      "category": "content",
+      "status": "ready-with-limitations",
+      "description": "Social links panel and platform cards; not a full page builder.",
+      "selection": {
+        "kind": "dom",
+        "selector": "[data-studio-area=\"social-links\"], .social-links"
+      },
+      "sourceFiles": [
+        "src/components/social-links/**"
+      ],
+      "visualProperties": [
+        {
+          "key": "heading",
+          "label": "Heading",
+          "type": "text",
+          "mode": "visual"
+        },
+        {
+          "key": "description",
+          "label": "Description",
+          "type": "textarea",
+          "mode": "visual"
+        },
+        {
+          "key": "cardBackground",
+          "label": "Card background",
+          "type": "color",
+          "mode": "visual"
+        },
+        {
+          "key": "platforms",
+          "label": "Social platform links",
+          "type": "repeater",
+          "mode": "visual"
+        }
+      ],
+      "functionalCapabilities": [
+        "add-social-link",
+        "edit-social-link",
+        "remove-social-link",
+        "reorder-social-links"
+      ],
+      "notes": [
+        "Validate external URLs and use safe target/rel attributes. A full social landing page editor is separate."
+      ]
+    }
+  ]
+}
