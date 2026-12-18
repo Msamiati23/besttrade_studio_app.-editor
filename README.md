@@ -1,6 +1,36 @@
-# Besttrade Studio — NEXTTRADE Visual Blocks Adapter
+# Besttrade Studio
 
-This branch adds the Besttrade Studio integration layer for the uploaded NEXTTRADE React + TypeScript + Rsbuild application.
+This branch now includes an early, local-workspace application plus the existing NEXTTRADE visual-block adapter. It is not yet a hosted production service.
+
+## Run locally
+
+Requirements: Node.js 20 or newer and npm.
+
+```sh
+npm install
+npm run dev
+```
+
+Then open the Vite URL shown in the terminal. Validate the TypeScript build and adapter manifest with:
+
+```sh
+npm run build
+npm run validate:manifest
+```
+
+## Implemented application features
+
+- Create local projects and import ZIP archives into browser IndexedDB.
+- ZIP import guardrails for archive size, expanded size, file count, per-file size, and unsafe paths.
+- Browse and edit text files with Monaco; edits save to this browser only.
+- Preview selected HTML in a sandboxed, script-disabled frame.
+- Honest configuration states for GitHub, AI, build workers, user accounts, and hosting. These services are not connected.
+
+This version does not provide server-side persistence, authenticated users, remote Git operations, AI code execution, project dependency installation, isolated builds/tests, or production deployment. Local projects can be removed if browser site data is cleared. A GitHub push is not a production deployment.
+
+The NEXTTRADE source archive has not been included in this repository branch or current task attachments. Its adapter source mappings are not verified against that application, and no NEXTTRADE code is included or changed. Import it as a separate managed project once the archive is supplied.
+
+## Existing NEXTTRADE adapter
 
 ## Included in this branch
 

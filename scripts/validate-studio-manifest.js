@@ -1,7 +1,8 @@
-const fs = require('node:fs');
-const path = require('node:path');
-const file = path.resolve(process.cwd(), 'besttrade-studio/manifest.json');
-const manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const file = resolve(process.cwd(), 'besttrade-studio/manifest.json');
+const manifest = JSON.parse(readFileSync(file, 'utf8'));
 const errors = [];
 if (manifest.manifestVersion !== 1) errors.push('manifestVersion must be 1');
 if (!manifest.adapter?.id) errors.push('adapter.id is required');
